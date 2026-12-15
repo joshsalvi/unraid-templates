@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>judyrecords-ui</Name>
+  <Repository>joshsalvi/judyrecords-ui:latest</Repository>
+  <Registry>https://hub.docker.com/r/joshsalvi/judyrecords-ui</Registry>
+  <Network>bridge</Network>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/joshsalvi/judyrecords-ui/issues</Support>
+  <Project>https://github.com/joshsalvi/judyrecords-ui</Project>
+  <Overview>Unofficial self-hosted web UI for the judyrecords court-records API (not affiliated with judyrecords). Full-text, structured (Elasticsearch) and party searches; record viewer with JSON/HTML download; background bulk exports to CSV, JSONL and ZIP with rate limiting and retries. Requires your own judyrecords API key (api@judyrecords.com).</Overview>
+  <Description>Set the API key here or later in the app's Settings tab. The Client value is only needed for party search and is issued by judyrecords with your key. Set a UI username and password if the app is reachable beyond your LAN: anyone with access can spend your API quota.</Description>
+  <Category>Tools: Productivity:</Category>
+  <WebUI>http://[IP]:[PORT:8080]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/joshsalvi/unraid-templates/main/templates/judyrecords-ui.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/joshsalvi/judyrecords-ui/main/unraid/icon.png</Icon>
+  <ExtraParams/>
+  <PostArgs/>
+  <Config Name="WebUI port" Target="8080" Default="8686" Mode="tcp" Description="Web interface." Type="Port" Display="always" Required="true" Mask="false">8686</Config>
+  <Config Name="Config" Target="/config" Default="/mnt/user/appdata/judyrecords-ui/config" Mode="rw" Description="Settings (settings.json, mode 600)." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/judyrecords-ui/config</Config>
+  <Config Name="Data / exports" Target="/data" Default="/mnt/user/appdata/judyrecords-ui/data" Mode="rw" Description="Job database and export files. Point at a share for large exports." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/judyrecords-ui/data</Config>
+  <Config Name="API key" Target="JR_API_KEY" Default="" Mode="" Description="judyrecords X-Api-Key. Blank = set it in the app." Type="Variable" Display="always" Required="false" Mask="true"></Config>
+  <Config Name="Client (party search)" Target="JR_CLIENT" Default="" Mode="" Description="Path segment issued by judyrecords for party-search endpoints." Type="Variable" Display="always" Required="false" Mask="false"></Config>
+  <Config Name="UI username" Target="UI_USER" Default="" Mode="" Description="Optional HTTP basic auth for the web UI." Type="Variable" Display="always" Required="false" Mask="false"></Config>
+  <Config Name="UI password" Target="UI_PASS" Default="" Mode="" Description="Optional HTTP basic auth for the web UI." Type="Variable" Display="always" Required="false" Mask="true"></Config>
+  <Config Name="API host" Target="JR_HOST" Default="" Mode="" Description="Blank = www.judyrecords.com" Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Requests per second" Target="JR_RPS" Default="" Mode="" Description="Blank = 2" Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="PUID" Target="PUID" Default="99" Mode="" Type="Variable" Display="advanced" Required="true" Mask="false">99</Config>
+  <Config Name="PGID" Target="PGID" Default="100" Mode="" Type="Variable" Display="advanced" Required="true" Mask="false">100</Config>
+  <Config Name="UMASK" Target="UMASK" Default="002" Mode="" Type="Variable" Display="advanced" Required="false" Mask="false">002</Config>
+</Container>
