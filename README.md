@@ -8,7 +8,7 @@ Community Applications templates for [Chirp](https://ourchirp.com), [judyrecords
 | `templates/chirp-headscale.xml` | Only for stations away from home |
 | `templates/chirp-caddy.xml` | Only with Chirp-Headscale: public HTTPS for it |
 | `templates/judyrecords-ui.xml` | Separate app: unofficial web UI for the judyrecords court-records API (port 8686) |
-| `templates/sec-suite.xml` | Separate app: installer for the sec-suite security stack (Compose Manager required; status page on 8099) |
+| `templates/sec-suite.xml` | Separate app: installer for the sec-suite security stack (Compose Manager required; status page on 8471) |
 
 Images: `joshsalvi/chirp`, `joshsalvi/chirp-headscale`, `joshsalvi/chirp-caddy` on Docker Hub.
 Image: `joshsalvi/judyrecords-ui` on Docker Hub (source: github.com/joshsalvi/judyrecords-ui).
